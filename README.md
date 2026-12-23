@@ -6,9 +6,30 @@
 
 | 插件 | 用途 | 安装 | 文件 |
 | --- | --- | --- | --- |
+| 掌上英雄联盟去广告（试用） | 拦截开屏和推广弹窗，可单独隐藏热搜、热榜和底栏提示 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FLOL%2FLOL.lpx) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/LOL/LOL.lpx) |
 | 酷安去广告 · 轻量版（试用） | 开屏、信息流、帖子与评论，三个独立开关 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FCoolApk%2FCoolApk.lpx) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/CoolApk/CoolApk.lpx) |
 | X AdBlock | 过滤 X 网页版时间线推广，仅适用于 Safari 和主屏幕网页 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FX%2FX.lpx) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/X/X.lpx) |
 | Sub-Store | 管理订阅，包含定时同步任务。使用前请检查同步目标与代理策略 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FSub-Store%2FLoon.plugin) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/Sub-Store/Loon.plugin) |
+
+## 掌上英雄联盟
+
+[查看规则](Plugins/LOL/LOL.lpx) · [离线测试](tests/test_lol.py)
+
+使用 Loon 3.5.1（978）或更高版本。先停用已有的掌上英雄联盟去广告插件，保留旧条目以便恢复。导入后确认已开启复写和 MitM，并信任自己的 Loon 证书。完全退出掌盟后重新打开，检查开屏和弹窗，再试一次战绩查询及普通搜索。
+
+| 开关 | 默认 | 作用 |
+| --- | --- | --- |
+| 开屏广告 | 开 | 过滤带掌盟标识的腾讯开屏请求和特定广告图片 |
+| 推广弹窗 | 开 | 过滤 `platstrongshell`，保留其他推荐接口 |
+| 隐藏热搜和推荐词 | 关 | 隐藏热词及对局搜索建议 |
+| 隐藏文章热榜 | 关 | 隐藏热榜标签和榜单内容 |
+| 隐藏底栏提示 | 关 | 隐藏底栏提示，也可能隐藏非广告活动提醒 |
+
+**作用范围**　插件只使用 Loon 内置复写，不加载外部脚本。MitM 涵盖 `mlol.qt.qq.com`、`us.l.qq.com` 和 `ossweb-img.qq.com` 三个域名。后两个是腾讯共享域名，规则仅在 User-Agent 以 `QTL/版本号` 开头或 Referer 指向掌盟域名时拦截特定路径。开关控制复写，关闭开关后插件声明的 MitM 域名仍在。若其他应用出现连接异常，可停用整个插件。
+
+**验证范围**　已用模拟 URL 和请求头测试，尚未在真机验证。缓存素材、不带掌盟标识的共享请求或新版接口可能漏过。反馈时仅需说明应用版本、页面及不含查询参数的域名和路径，请勿上传完整请求或个人配置。
+
+配置依据为 Loon 官方的[插件参数](https://nsloon.app/docs/Plugin/)、[复写语法](https://nsloon.app/docs/Rewrite/rewrite_v2/)和 [MitM 指南](https://nsloon.app/docs/MitM/)。接口与请求头线索来自[掌盟开屏规则](https://github.com/intsingZ/Loon/blob/main/%E5%A5%B6%E6%80%9D%E5%8E%BB%E5%B9%BF%E5%91%8A#L3069-L3074)、[掌盟推广接口记录](https://github.com/zwjtano/kelee-loon-surge-modules/blob/master/modules/LOL_Bible_remove_ads.sgmodule)和 [QTL 请求头示例](https://github.com/wuyukobe24/HMApp_ArkTS/blob/main/README.md)。在仓库根目录运行 `python3 tests/test_lol.py` 可复查匹配范围。
 
 ## 酷安轻量版
 

@@ -1,0 +1,31 @@
+#!name = 掌上英雄联盟去广告
+#!desc = 默认拦截掌盟开屏广告与推广弹窗。搜索推荐和底栏提示可选。请先停用其他掌盟去广告插件。
+#!author = xiaobaiwaf
+#!homepage = https://github.com/xiaobaiwaf/Loon
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-23
+#!tag = 掌上英雄联盟,去广告
+
+[Argument]
+splash = switch,true,type=boolean,tag=开屏广告,desc=仅处理带掌盟标识的腾讯广告请求和开屏图片
+popup = switch,true,type=boolean,tag=推广弹窗,desc=过滤掌盟的强提示推广
+suggestions = switch,false,type=boolean,tag=隐藏热搜和推荐词,desc=隐藏搜索页热词及对局搜索建议
+rankings = switch,false,type=boolean,tag=隐藏文章热榜,desc=同时隐藏热榜标签和榜单内容
+bottom = switch,false,type=boolean,tag=隐藏底栏提示,desc=可能同时隐藏普通活动提醒
+
+[Rewrite]
+# 腾讯共享接口。仅在请求带有掌盟客户端标识或掌盟来源时返回空响应。
+request if ${splash} == true && ${url} ~= /^https?:\/\/us\.l\.qq\.com(?::443)?\/exapp\/?(?:\?|$)/i && (${request.header['User-Agent']} ~= /^QTL\/[0-9]/i || ${request.header['Referer']} ~= /^https?:\/\/mlol\.qt\.qq\.com(?::443)?(?:\/|$)/i) then reject(200)
+request if ${splash} == true && ${url} ~= /^https?:\/\/ossweb-img\.qq\.com(?::443)?\/upload\/adw\/image\/[0-9]{3}\/20[0-9]{6}\/[a-z0-9]{32}\.jpe?g(?:\?|$)/i && (${request.header['User-Agent']} ~= /^QTL\/[0-9]/i || ${request.header['Referer']} ~= /^https?:\/\/mlol\.qt\.qq\.com(?::443)?(?:\/|$)/i) then reject(200)
+
+# 只匹配推广弹窗，保留其他推荐、资讯与战绩接口。
+request if ${popup} == true && ${url} ~= /^https?:\/\/mlol\.qt\.qq\.com(?::443)?\/go\/recommend\/platstrongshell\/?(?:\?|$)/i then reject_dict(200)
+
+# 可选的界面精简。普通搜索、文章详情和底栏导航继续加载。
+request if ${suggestions} == true && ${url} ~= /^https?:\/\/mlol\.qt\.qq\.com(?::443)?\/go\/(?:club\/match\/get_ai_search_words|mlol_news\/search\/varcache_hotV[0-9]+)\/?(?:\?|$)/i then reject_dict(200)
+request if ${rankings} == true && ${url} ~= /^https?:\/\/mlol\.qt\.qq\.com(?::443)?\/go\/customize_search\/article_rank(?:_tab)?\/?(?:\?|$)/i then reject_dict(200)
+request if ${bottom} == true && ${url} ~= /^https?:\/\/mlol\.qt\.qq\.com(?::443)?\/go\/zone\/bottomtab_tip\/?(?:\?|$)/i then reject_dict(200)
+
+[MitM]
+hostname = mlol.qt.qq.com, us.l.qq.com, ossweb-img.qq.com
