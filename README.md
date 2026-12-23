@@ -1,17 +1,28 @@
 # Loon 插件
 
-适用于 iPhone 和 iPad。在 Safari 中点击「导入」打开 Loon，确认来源和权限后再保存。也可以长按「订阅地址」复制链接，在 Loon 的插件页面添加。已安装同名插件时，先停用旧版，避免两套规则同时处理同一请求。
+适用于 iPhone 和 iPad。安装同名插件前，请先停用旧版。
+
+- **在 Loon 里粘贴**　长按表格里的「复制直链」，选择「拷贝链接」，粘贴到插件页面的 URL 栏。地址应以 `https://raw.githubusercontent.com/` 开头。
+- **在 Safari 里安装**　轻点「打开 Loon」，确认来源和权限后保存。`www.nsloon.com/openloon/` 是打开应用的链接，不能粘贴到插件 URL 栏。
 
 ## 插件目录
 
-| 插件 | 用途 | 安装 | 文件 |
+| 插件 | 用途 | Safari 轻点 | Loon 长按复制 |
 | --- | --- | --- | --- |
-| 掌上英雄联盟去广告（试用） | 拦截开屏和推广弹窗，可单独隐藏热搜、热榜和底栏提示 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FLOL%2FLOL.lpx) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/LOL/LOL.lpx) |
-| 酷安去广告 · 轻量版（试用） | 开屏、信息流、帖子与评论，三个独立开关 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FCoolApk%2FCoolApk.lpx) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/CoolApk/CoolApk.lpx) |
-| X AdBlock | 过滤 X 网页版时间线推广，仅适用于 Safari 和主屏幕网页 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FX%2FX.lpx) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/X/X.lpx) |
-| Sub-Store | 管理订阅，包含定时同步任务。使用前请检查同步目标与代理策略 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FSub-Store%2FLoon.plugin) | [订阅地址](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/Sub-Store/Loon.plugin) |
+| 掌上英雄联盟去广告（试用） | 拦截开屏和推广弹窗，可单独隐藏热搜、热榜和底栏提示 | [打开 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FLOL%2FLOL.lpx) | [复制直链](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/LOL/LOL.lpx) |
+| 酷安去广告 · 轻量版（试用） | 开屏、信息流、帖子与评论，三个独立开关 | [打开 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FCoolApk%2FCoolApk.lpx) | [复制直链](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/CoolApk/CoolApk.lpx) |
+| X AdBlock | 过滤 X 网页版时间线推广，仅适用于 Safari 和主屏幕网页 | [打开 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FX%2FX.lpx) | [复制直链](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/X/X.lpx) |
+| Sub-Store | 管理订阅，包含定时同步任务。使用前请检查同步目标与代理策略 | [打开 Loon](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fxiaobaiwaf%2FLoon%2Fmain%2FPlugins%2FSub-Store%2FLoon.plugin) | [复制直链](https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/Sub-Store/Loon.plugin) |
 
 ## 掌上英雄联盟
+
+**掌盟插件直链**　手动添加时只复制框内这一行。
+
+```text
+https://raw.githubusercontent.com/xiaobaiwaf/Loon/main/Plugins/LOL/LOL.lpx
+```
+
+如果提示「插件内容不是有效的文本或加密包」，请先在 Safari 打开这行直链。正常应看到以 `#!name = 掌上英雄联盟去广告` 开头的文本，或下载到内容相同的文件。若看到空白页、GitHub 文件预览页或网络错误，Loon 就没有拿到插件正文。
 
 [查看规则](Plugins/LOL/LOL.lpx) · [离线测试](tests/test_lol.py)
 
