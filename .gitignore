@@ -1,0 +1,9 @@
+.DS_Store
+*.lcf
+*.conf
+*.p12
+*.pem
+*.key
+*.har
+*.log
+.env*
