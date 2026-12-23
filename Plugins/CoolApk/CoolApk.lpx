@@ -1,0 +1,29 @@
+#!name = 酷安去广告 · 轻量版
+#!desc = 分别过滤开屏配置、信息流赞助卡和帖子广告。仅处理酷安 API 的 JSON，无远程脚本。请停用其他酷安去广告插件后使用。
+#!author = xiaobaiwaf
+#!homepage = https://github.com/xiaobaiwaf/Loon
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(978)
+#!date = 2026-12-23
+#!tag = 酷安,去广告
+
+[Argument]
+splash = switch,true,type=boolean,tag=开屏广告,desc=仅清理启动配置里的广告项
+timeline = switch,true,type=boolean,tag=首页和列表,desc=移除明确标为赞助或广告的卡片
+discussion = switch,true,type=boolean,tag=帖子和评论,desc=处理详情赞助位与回复列表
+
+[Rewrite]
+# 启动配置。编号 945 只在此接口有意义。
+response if ${url} ~= /^https?:\/\/api\.coolapk\.com(?::443)?\/v6\/main\/init(?:V[0-9]+)?\/?(?:\?|$)/i && ${response.status} == 200 && ${splash} == true then response.json.jq(`if type=="object" and (.data|type)=="array" then .data |= map(select((type=="object" and (.entityId==945 or .entityId=="945" or .entityTemplate=="splashAdCard" or .entityType=="splashAd")) | not)) else . end`)
+
+# 首页、分页和列表。只检查结构字段。
+response if ${url} ~= /^https?:\/\/api\.coolapk\.com(?::443)?\/v6\/(?:main\/index|(?:main\/|page\/)?dataList)(?:V[0-9]+)?\/?(?:\?|$)/i && ${response.status} == 200 && ${timeline} == true then response.json.jq(`def ad: type=="object" and (any((.entityTemplate,.entityType); .=="sponsorCard" or .=="sponsorCardV2" or .=="sponsorCardV3" or .=="feedSponsorCard" or .=="feedAdCard" or .=="adCard") or .entityType=="ad" or .entityType=="advertisement"); def filterRows: map(select(ad|not) | if type=="object" then (if (.entities|type)=="array" then .entities |= filterRows else . end) else . end); if type=="object" and has("data") then .data |= (if type=="object" then with_entries(if (.key=="list" or .key=="items" or .key=="rows" or .key=="entities") and (.value|type)=="array" then .value |= filterRows else . end) elif type=="array" then filterRows else . end) else . end`)
+
+# 详情与热评、置顶回复。保留正文、商品链接和楼层。
+response if ${url} ~= /^https?:\/\/api\.coolapk\.com(?::443)?\/v6\/feed\/detail(?:V[0-9]+)?\/?(?:\?|$)/i && ${response.status} == 200 && ${discussion} == true then response.json.jq(`def ad: type=="object" and (any((.entityTemplate,.entityType); .=="sponsorCard" or .=="sponsorCardV2" or .=="sponsorCardV3" or .=="feedSponsorCard" or .=="feedAdCard" or .=="adCard") or .entityType=="ad" or .entityType=="advertisement"); def filterRows: map(select(ad|not) | if type=="object" then (if (.replyRows|type)=="array" then .replyRows |= filterRows else . end | if (.replyList|type)=="array" then .replyList |= filterRows else . end) else . end); if type=="object" and (.data|type)=="object" then .data |= (del(.detailSponsorCard) | with_entries(if (.key=="topReplyRows" or .key=="hotReplyRows" or .key=="replyRows" or .key=="replyList") and (.value|type)=="array" then .value |= filterRows else . end)) else . end`)
+
+# 评论分页。保留没有 id 的普通评论。
+response if ${url} ~= /^https?:\/\/api\.coolapk\.com(?::443)?\/v6\/feed\/replyList(?:V[0-9]+)?\/?(?:\?|$)/i && ${response.status} == 200 && ${discussion} == true then response.json.jq(`def ad: type=="object" and (any((.entityTemplate,.entityType); .=="sponsorCard" or .=="sponsorCardV2" or .=="sponsorCardV3" or .=="feedSponsorCard" or .=="feedAdCard" or .=="adCard") or .entityType=="ad" or .entityType=="advertisement"); def filterRows: map(select(ad|not) | if type=="object" then (if (.replyRows|type)=="array" then .replyRows |= filterRows else . end | if (.replyList|type)=="array" then .replyList |= filterRows else . end) else . end); if type=="object" and has("data") then .data |= (if type=="object" then with_entries(if (.key=="list" or .key=="items" or .key=="rows" or .key=="replyRows" or .key=="replyList") and (.value|type)=="array" then .value |= filterRows else . end) elif type=="array" then filterRows else . end) else . end`)
+
+[Mitm]
+hostname = api.coolapk.com
